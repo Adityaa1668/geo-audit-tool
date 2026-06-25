@@ -52,6 +52,7 @@ function verifyApiToken(req, res, next) {
 }
 
 const app = express();
+app.set('trust proxy', 1); // Required for express-rate-limit behind Render's load balancer
 const PORT = process.env.PORT || 3000;
 
 // Basic Security Headers
